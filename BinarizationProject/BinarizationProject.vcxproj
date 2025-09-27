@@ -1,0 +1,123 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project DefaultTargets="Build" ToolsVersion="14.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup Label="ProjectConfigurations">
+    <ProjectConfiguration Include="Debug|x64">
+      <Configuration>Debug</Configuration>
+      <Platform>x64</Platform>
+    </ProjectConfiguration>
+    <ProjectConfiguration Include="Release|x64">
+      <Configuration>Release</Configuration>
+      <Platform>x64</Platform>
+    </ProjectConfiguration>
+  </ItemGroup>
+  <PropertyGroup Label="Globals">
+    <ProjectGuid>{A0C2AEA1-D07C-4E9A-8C95-1E670AA88403}</ProjectGuid>
+    <Keyword>QtVS_v304</Keyword>
+    <QtMsBuild Condition="'$(QtMsBuild)'=='' OR !Exists('$(QtMsBuild)\qt.targets')">$(MSBuildProjectDirectory)\QtMsBuild</QtMsBuild>
+    <ProjectName>SciBinarization</ProjectName>
+    <WindowsTargetPlatformVersion>8.1</WindowsTargetPlatformVersion>
+  </PropertyGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.Default.props" />
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)' == 'Debug|x64'" Label="Configuration">
+    <ConfigurationType>DynamicLibrary</ConfigurationType>
+    <PlatformToolset>v140</PlatformToolset>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)' == 'Release|x64'" Label="Configuration">
+    <ConfigurationType>Application</ConfigurationType>
+    <PlatformToolset>v140</PlatformToolset>
+  </PropertyGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.props" />
+  <ImportGroup Condition="Exists('$(QtMsBuild)\qt_defaults.props')">
+    <Import Project="$(QtMsBuild)\qt_defaults.props" />
+  </ImportGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)' == 'Debug|x64'" Label="QtSettings">
+    <QtInstall>5.9.3_msvc2015_64</QtInstall>
+    <QtModules>core;gui;widgets</QtModules>
+    <QtBuildConfig>debug</QtBuildConfig>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)' == 'Release|x64'" Label="QtSettings">
+    <QtInstall>5.9.3_msvc2015_64</QtInstall>
+    <QtModules>core;gui;widgets</QtModules>
+    <QtBuildConfig>release</QtBuildConfig>
+  </PropertyGroup>
+  <Target Name="QtMsBuildNotFound" BeforeTargets="CustomBuild;ClCompile" Condition="!Exists('$(QtMsBuild)\qt.targets') or !Exists('$(QtMsBuild)\qt.props')">
+    <Message Importance="High" Text="QtMsBuild: could not locate qt.targets, qt.props; project may not build correctly." />
+  </Target>
+  <ImportGroup Label="ExtensionSettings" />
+  <ImportGroup Label="Shared" />
+  <ImportGroup Label="PropertySheets" Condition="'$(Configuration)|$(Platform)' == 'Debug|x64'">
+    <Import Project="$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props" Condition="exists('$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props')" Label="LocalAppDataPlatform" />
+    <Import Project="$(QtMsBuild)\Qt.props" />
+  </ImportGroup>
+  <ImportGroup Label="PropertySheets" Condition="'$(Configuration)|$(Platform)' == 'Release|x64'">
+    <Import Project="$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props" Condition="exists('$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props')" Label="LocalAppDataPlatform" />
+    <Import Project="$(QtMsBuild)\Qt.props" />
+  </ImportGroup>
+  <PropertyGroup Label="UserMacros" />
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)' == 'Debug|x64'">
+    <IncludePath>E:\QT\5.9.3\msvc2015_64\include\QtWidgets;E:\QT\5.9.3\msvc2015_64\include\QtSql;E:\QT\5.9.3\msvc2015_64\include\QtGui;E:\QT\5.9.3\msvc2015_64\include\QtCore;E:\QT\5.9.3\msvc2015_64\include;C:\Users\Administrator\Desktop\BinarizationProject\Dependencies\include;$(IncludePath)</IncludePath>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)' == 'Release|x64'">
+  </PropertyGroup>
+  <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">
+    <ClCompile>
+      <AdditionalIncludeDirectories>E:\QT\5.9.3\msvc2015_64\include;C:\Users\Administrator\Desktop\BinarizationProject\Dependencies\opencv\Include\opencv;C:\Users\Administrator\Desktop\BinarizationProject\Dependencies\opencv\Include\opencv2;C:\Users\Administrator\Desktop\BinarizationProject\Dependencies\opencv\Include;C:\Users\Administrator\Desktop\BinarizationProject\Dependencies\include;C:\opencv310_vs2015\include\opencv2;C:\opencv310_vs2015\include\opencv;C:\opencv310_vs2015\include;D:\Projects\1MyBinarizationProject\Dependencies\opencv\Include\opencv2;D:\Projects\1MyBinarizationProject\Dependencies\opencv;D:\Projects\1MyBinarizationProject\Dependencies\include;D:\Projects\1MyBinarizationProject\Dependencies\opencv\Include\opencv;C:\SciVision\V3.2.3.0_VS15_HLIBDLL;C:\SciVision\V3.2.3.0_VS15_HLIBDLL\h</AdditionalIncludeDirectories>
+    </ClCompile>
+    <Link>
+      <AdditionalLibraryDirectories>C:\Users\Administrator\Desktop\BinarizationProject\BinarizationProject\x64\Debug;C:\Users\Administrator\Desktop\BinarizationProject\Dependencies\opencv\lib;C:\Users\Administrator\Desktop\BinarizationProject\Dependencies\lib\X64;E:\V3.2.3.0_VS15_HLIBDLL\lib\X64;%(AdditionalLibraryDirectories)</AdditionalLibraryDirectories>
+      <AdditionalDependencies>opencv_calib3d310.lib;opencv_core310.lib;opencv_features2d310.lib;opencv_flann310.lib;opencv_highgui310.lib;opencv_imgcodecs310.lib;opencv_imgproc310.lib;opencv_ml310.lib;opencv_objdetect310.lib;opencv_photo310.lib;opencv_shape310.lib;opencv_stitching310.lib;opencv_superres310.lib;opencv_ts310.lib;opencv_video310.lib;opencv_videoio310.lib;opencv_videostab310.lib;1DCode.lib;1DCodeCL.lib;BarCode.lib;BarCodeCL.lib;ColorSpaceMap.lib;DataMatrix.lib;DataMatrixDL.lib;DongleWarning.lib;DVAngelScript.lib;DvAPI.lib;DVMaskPostProcess.lib;freetype.lib;GevIpLib.lib;GEVTLS2I.lib;OPTGeniCam.lib;PDF417.lib;QRCode.lib;QRCodeCL.lib;QRCodedeep.lib;qwt.lib;Sci3DAxisTransform.lib;Sci3DBlobAnalysis.lib;Sci3DClean.lib;Sci3DConcentrationDetection.lib;Sci3DContourExtraction.lib;Sci3DData--.lib;Sci3DData.lib;Sci3DDataConvert.lib;Sci3DDataOperation.lib;Sci3DFeaturesExtraction.lib;Sci3DFileOperation.lib;Sci3DFilter.lib;Sci3DGeometryMeasure.lib;Sci3DGraphics.lib;Sci3DGraphicsUtil.lib;Sci3DImageMathematics.lib;Sci3DKdTree.lib;Sci3DMirror.lib;Sci3DMorphology.lib;Sci3DOsg.lib;Sci3DPicking.lib;Sci3DSampling.lib;Sci3DShadingCorrection.lib;Sci3DStitch.lib;Sci3DSurfaceCorrection.lib;Sci3DSurfaceMatch.lib;Sci3DSurfaceMeasurement.lib;Sci3DThreshold.lib;Sci3DUtil.lib;SciAcq3DKeyence.lib;SciAcq3DSensor.lib;SciAcqBasler.lib;SciAcqDalsa.lib;SciAcqGenICam.lib;SciAcqImaging.lib;SciAcqOPT.lib;SciAcqOPT16.lib;SciAcqOPT17.lib;SciAcqPointGrey.lib;SciAlbert.lib;SciAutoEdgeExtraction.lib;SciBarcode.lib;SciBinocularCalibration.lib;SciBinocularMatch.lib;SciBlobAnalysis.lib;SciBrightness.lib;SciCAD.lib;SciCalibration.lib;SciCaliper.lib;SciCamera.lib;SciCameraDetection.lib;SciCharacterTransform.lib;SciChartsView.lib;SciClassifier.lib;SciClassifierTool.lib;SciColorMatch.lib;SciColorMeasurement.lib;SciColorSpace.lib;SciColorThreshold.lib;SciComponentMatch.lib;SciConfig.lib;SciContourConcaveHull.lib;SciContourContrast.lib;SciContourDefectDetection.lib;SciContourEvaluation.lib;SciContourExtraction.lib;SciContourFeature.lib;SciContourMatch.lib;SciContourOperation.lib;SciCore.lib;SciCornerExtraction.lib;SciData.lib;SciDataCompression.lib;SciDataConvert.lib;SciDataStorage.lib;SciDLBarcodeDecoder.lib;scidnncore.lib;SciDopTool.lib;SciEdgeDefectDetection.lib;SciEdgeEnhance.lib;SciEqualizeHist.lib;SciFastLoggerPrivate.lib;SciFeatureMatch.lib;SciFFT.lib;SciFileOperation.lib;SciFilter.lib;SciFindCircle.lib;SciFindLine.lib;SciFindPitch.lib;SciFindPoint.lib;SciFocus.lib;SciFocus3D.lib;SciGDTTools.lib;SciGeneralOCR.lib;SciGenICam.lib;SciGenROIDlg.lib;SciGeometryMeasure.lib;SciGreyFeature.lib;SciGreyMatch.lib;SciHandEyeCalibration.lib;SciHDR.lib;SciHistogram.lib;SciHoughCircles.lib;SciHoughLines.lib;SciImageCropping.lib;SciImageOperation.lib;SciImageWnd.lib;SciImgProc.lib;SciIntensityMeasurement.lib;SciKNNClassifier.lib;SciLamination.lib;SciLaserTriangle3D.lib;SciLightCalibration.lib;SciLinesGauss.lib;SciLUTSetting.lib;SciMath.lib;SciMatrixCode.lib;SciMirror.lib;SciMLPClassifier.lib;SciMorphology.lib;SciMultiLanguage.lib;SciMultLineFit.lib;SciNetBase.lib;SciObjDetect.lib;SciOCR.lib;SciPhotometricStereo.lib;SciPointsMatching.lib;SciProfileMeasure.lib;SciRadiometricSelfCalibration.lib;SciRangeImageCropping.lib;SciRangeImageRotate.lib;SciRegionFeature.lib;SciRegionOperation.lib;SciResample.lib;SciResolutionEvaluation.lib;SciRLC.lib;SciROIAlignment.lib;SciROIDataConvert.lib;SciRotationShift.lib;SciScaleShapeMatch.lib;SciScratchDetection.lib;SciSerialPort.lib;SciShadingCorrection.lib;SciShapeExtraction.lib;SciSkeleton.lib;SciSpc.lib;SciSPCTools.lib;SciStitch.lib;SciSVMClassifier.lib;SciTcpIp.lib;SciTextCluster.lib;SciThreshold.lib;SciVariationModel.lib;SciVeriCode.lib;SciWatermark.lib;SenseLocker.lib;sense_locker_checker.lib;SMTChart.lib;SMTSenseLocker.lib;SphinxLib.lib;testDBnet.lib;TIS_UDSHL11_x64.lib;VRdll.lib;
+opencv_imgproc310.lib;
+opencv_highgui310.lib;
+opencv_imgcodecs310.lib;Qt5Core.lib;Qt5Gui.lib;Qt5Widgets.lib;QRCrid.lib;Sci3DBasePlaneCorrection.lib;Sci3DCurveBasedDetection.lib;Sci3DHeightMeasure.lib;Sci3DLineBasedDetection.lib;Sci3DPlanarity.lib;Sci3DROIDataConvert.lib;Sci3DSurfaceBasedDetection.lib;SciACE.lib;SciBiasedWeldTest.lib;SciCalInflectionPointsAndPeakValues.lib;SciCalRange.lib;SciChartView.lib;SciCurveMeasure.lib;SciDemo.lib;SciDnn.lib;SciEmphasize.lib;SciGlueBreakDetection.lib;SciOCR2.lib;SciRangeImageCroppingDlg.lib;SciRangeImageVolumn.lib;SciSPC.lib;%(AdditionalDependencies)</AdditionalDependencies>
+      <IgnoreSpecificDefaultLibraries>qtmaind.lib;%(IgnoreSpecificDefaultLibraries)</IgnoreSpecificDefaultLibraries>
+    </Link>
+  </ItemDefinitionGroup>
+  <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)' == 'Debug|x64'" Label="Configuration">
+    <ClCompile>
+      <TreatWChar_tAsBuiltInType>true</TreatWChar_tAsBuiltInType>
+      <MultiProcessorCompilation>true</MultiProcessorCompilation>
+      <DebugInformationFormat>ProgramDatabase</DebugInformationFormat>
+      <Optimization>Disabled</Optimization>
+      <RuntimeLibrary>MultiThreadedDebugDLL</RuntimeLibrary>
+    </ClCompile>
+    <Link>
+      <SubSystem>Windows</SubSystem>
+      <GenerateDebugInformation>true</GenerateDebugInformation>
+    </Link>
+  </ItemDefinitionGroup>
+  <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)' == 'Release|x64'" Label="Configuration">
+    <ClCompile>
+      <TreatWChar_tAsBuiltInType>true</TreatWChar_tAsBuiltInType>
+      <MultiProcessorCompilation>true</MultiProcessorCompilation>
+      <DebugInformationFormat>None</DebugInformationFormat>
+      <Optimization>MaxSpeed</Optimization>
+      <RuntimeLibrary>MultiThreadedDLL</RuntimeLibrary>
+    </ClCompile>
+    <Link>
+      <SubSystem>Windows</SubSystem>
+      <GenerateDebugInformation>false</GenerateDebugInformation>
+    </Link>
+  </ItemDefinitionGroup>
+  <ItemGroup>
+    <ClCompile Include="QImageLabelWnd.cpp" />
+    <ClCompile Include="SciBinarizationAlg.cpp" />
+    <ClCompile Include="SciBinarizationDlg.cpp" />
+    <ClCompile Include="SciBinarizationDlgI.cpp" />
+    <QtRcc Include="BinarizationProject.qrc" />
+    <QtUic Include="BinarizationProject.ui" />
+    <ClInclude Include="Alg.h" />
+    <ClCompile Include="Alg.cpp" />
+  </ItemGroup>
+  <ItemGroup>
+    <QtMoc Include="QImageLabelWnd.h" />
+    <ClInclude Include="SciBinarizationAlg.h" />
+    <ClInclude Include="SciBinarizationDlg.h" />
+    <QtMoc Include="SciBinarizationDlgI.h" />
+  </ItemGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
+  <ImportGroup Condition="Exists('$(QtMsBuild)\qt.targets')">
+    <Import Project="$(QtMsBuild)\qt.targets" />
+  </ImportGroup>
+  <ImportGroup Label="ExtensionTargets">
+  </ImportGroup>
+</Project>
